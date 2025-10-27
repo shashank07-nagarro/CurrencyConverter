@@ -1,13 +1,21 @@
-/**
- * @format
- */
-
 import React from 'react';
-import ReactTestRenderer from 'react-test-renderer';
+import { render } from '@testing-library/react-native';
 import App from '../App';
 
-test('renders correctly', async () => {
-  await ReactTestRenderer.act(() => {
-    ReactTestRenderer.create(<App />);
+jest.mock('../src/screens/ConversionScreen', () => 'ConversionScreen');
+jest.mock('../src/screens/HistoryScreen', () => 'HistoryScreen');
+jest.mock(
+  '../src/screens/ManageCurrenciesScreen',
+  () => 'ManageCurrenciesScreen',
+);
+
+describe('App Navigation', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it('renders NavigationContainer correctly', () => {
+    const tree = render(<App />);
+    expect(tree).toBeTruthy();
   });
 });
